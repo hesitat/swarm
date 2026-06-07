@@ -2,23 +2,53 @@
 
 # Swarm (experimental, educational)
 
+This repository is an extended version of OpenAI Swarm for an advanced software engineering project.
+
+Project repository: https://github.com/hesitat/swarm
+
+Original upstream project: https://github.com/openai/swarm
+
 > [!IMPORTANT]
 > Swarm is now replaced by the [OpenAI Agents SDK](https://github.com/openai/openai-agents-python), which is a production-ready evolution of Swarm. The Agents SDK features key improvements and will be actively maintained by the OpenAI team.
 >
 > We recommend migrating to the Agents SDK for all production use cases.
 
+## Added Features in This Project
+
+This project keeps Swarm's original lightweight multi-agent orchestration model and adds reliability, state management, observability, and example coverage:
+
+- **Conversation persistence**: `swarm/persistence.py` adds `ConversationPersistence` for saving, loading, listing, and deleting conversation histories as JSON files.
+- **Agent memory system**: `swarm/memory.py` adds `MemoryStore` and `AgentMemory`, supporting short-term memory, long-term memory, TTL-based entries, persistence, and context summaries.
+- **Tool execution logging**: `swarm/logger.py` adds `ToolLogger` and `ToolExecutionLog` for tracking tool calls, execution time, errors, success rate, and exported metrics.
+- **Rate limiting and retry**: `swarm/rate_limiter.py` adds `RateLimiter`, `RetryHandler`, and `with_rate_limit_and_retry()` for API call protection with waiting and exponential backoff.
+- **Python compatibility improvement**: `swarm/core.py` replaces `match/case` handling with `if/elif` logic for better compatibility with Python 3.9 environments.
+- **New examples**: `examples/basic/smart_assistant.py` demonstrates the integrated new features, and `examples/basic/multi_language.py` demonstrates language routing with agent handoff.
+- **New tests**: `tests/test_new_features.py` adds 30 tests for the new modules. The full test suite currently passes with `36 passed`.
+
+The added APIs can be imported directly from the package:
+
+```python
+from swarm import (
+    ConversationPersistence,
+    AgentMemory,
+    ToolLogger,
+    RateLimiter,
+    RetryHandler,
+)
+```
+
 ## Install
 
-Requires Python 3.10+
+Requires Python 3.9+
 
 ```shell
-pip install git+ssh://git@github.com/openai/swarm.git
+pip install git+ssh://git@github.com/hesitat/swarm.git
 ```
 
 or
 
 ```shell
-pip install git+https://github.com/openai/swarm.git
+pip install git+https://github.com/hesitat/swarm.git
 ```
 
 ## Usage
@@ -60,6 +90,7 @@ What can I assist?
 ## Table of Contents
 
 - [Overview](#overview)
+- [Added Features in This Project](#added-features-in-this-project)
 - [Examples](#examples)
 - [Documentation](#documentation)
   - [Running Swarm](#running-swarm)
